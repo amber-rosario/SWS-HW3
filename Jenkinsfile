@@ -1,14 +1,15 @@
 pipeline {
-    agent any
-
-    environment {
-        // Docker Hub credentials ID stored in Jenkins
-        DOCKERHUB_CREDENTIALS ='dockerhub'
-        IMAGE_NAME ='ambrsrio/chatapp:latest'
+    agent {
+        docker { image 'docker:23.0.6' } // prebuilt Docker image
     }
-
     stages {
-
+        stage('Build') {
+            steps {
+                sh 'docker build -t ambrsrio/chatapp:latest .'
+            }
+        }
+    }
+}
         stage('Cloning Git') {
             steps {
                 checkout scm
